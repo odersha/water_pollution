@@ -1,0 +1,102 @@
+/* Page 1 Specific Styles */
+.page1-body {
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Hide scrollbars for the hero page if any */
+}
+
+.page1-container {
+    width: 100vw;
+    height: 100vh;
+    background-image: url('HERO_IMAGE.jpg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Move button down to place it correctly below the image text */
+    margin-top: 50vh; 
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #4A4A4A; /* Approximate from standard designs, refine as needed */
+    margin-bottom: 0.5rem;
+}
+
+.title-word1 {
+    font-size: 6rem;
+    line-height: 1;
+    color: #2b6a9a; /* Deep water blue */
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.title-word2 {
+    font-size: 5rem;
+    line-height: 1;
+    color: #3b8bba; /* Lighter blue */
+    margin-bottom: 2rem;
+}
+
+.start-btn {
+    display: inline-block;
+    padding: 16px 32px;
+    background-color: #ffffff;
+    color: var(--accent-blue);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    margin-top: 2rem;
+}
+
+.start-btn:hover {
+    transform: scale(1.05) translateY(-5px); /* scale plus float effect */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+    background-color: var(--light-blue);
+    color: #fff;
+}
+
+/* Subtle animations for background (simulate wave motion slightly) */
+@keyframes slowMove {
+    0% { background-position: center bottom; }
+    50% { background-position: center calc(bottom + 10px); }
+    100% { background-position: center bottom; }
+}
+
+.page1-container {
+    animation: fadeIn 1s ease-out, slowMove 20s ease-in-out infinite;
+}
+
+/* Responsive constraints */
+@media (max-width: 768px) {
+    .title-word1 { font-size: 4rem; }
+    .title-word2 { font-size: 3.5rem; }
+    .subtitle { font-size: 1.2rem; }
+}

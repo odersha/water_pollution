@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Pollution - Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="page2.css">
+    <script>
+        // Ensure user starts from Landing Page on refresh or direct access
+        let isReload = false;
+        if (window.performance) {
+            const navEntries = window.performance.getEntriesByType("navigation");
+            if (navEntries.length > 0 && navEntries[0].type === "reload") {
+                isReload = true;
+            } else if (window.performance.navigation && window.performance.navigation.type === 1) {
+                isReload = true;
+            }
+        }
+        
+        if (isReload || !sessionStorage.getItem("started_from_index")) {
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+<body class="page2-body fade-in">
+    <!-- Soft Educational Background -->
+    <div class="soft-background">
+        <!-- Rotating Earth Background -->
+        <div class="earth-bg"></div>
+        
+        <!-- Floating Clouds -->
+        <div class="clouds-container">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+            <div class="cloud cloud4"></div>
+        </div>
+        
+        <!-- Gentle Waves -->
+        <div class="waves-container">
+            <!-- Layer 1 (Back) -->
+            <svg class="wave wave-layer1" viewBox="0 0 1440 150" preserveAspectRatio="none">
+                <path d="M0,50 C320,150 420,-50 740,50 C1060,150 1120,-50 1440,50 L1440,150 L0,150 Z"></path>
+            </svg>
+            <!-- Layer 2 (Middle) -->
+            <svg class="wave wave-layer2" viewBox="0 0 1440 150" preserveAspectRatio="none">
+                <path d="M0,80 C240,10 480,150 720,80 C960,10 1200,150 1440,80 L1440,150 L0,150 Z"></path>
+            </svg>
+            <!-- Layer 3 (Front) -->
+            <svg class="wave wave-layer3" viewBox="0 0 1440 150" preserveAspectRatio="none">
+                <path d="M0,100 C280,0 560,200 840,100 C1120,0 1300,120 1440,80 L1440,150 L0,150 Z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="page-container page2-container">
+        
+        <header class="page2-header">
+            <h1 class="main-title">Water Pollution</h1>
+            
+            <nav class="category-buttons">
+                <button class="cat-btn">Physical</button>
+                <button class="cat-btn">Biological</button>
+                <button class="cat-btn">Chemical</button>
+            </nav>
+        </header>
+
+        <section class="content-section what-is-water-pollution-section">
+            <div class="split-layout reverse-mobile">
+                <div class="split-left text-content box-content">
+                    <h2>What is water pollution?</h2>
+                    <p>Water pollution happens when harmful things like chemicals, trash, or germs get into water. This makes rivers, lakes, and oceans dirty and unsafe for people, animals, and plants.</p>
+                    <p>It is a serious global problem. Dirty water can make people very sick and even cause death. At the same time, clean drinking water is limited—less than 1% of Earth’s freshwater is available for us to use.</p>
+                    <p>If we don’t protect our water, the problem will get worse. In the future, people will need much more clean water, and it may become harder to find.</p>
+                </div>
+                <div class="split-right image-wrapper">
+                    <img src="wpimage2.jpg" alt="What is Water Pollution" class="section-image">
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section general-problem-section">
+            <div class="split-layout">
+                <div class="split-left image-wrapper">
+                    <img src="GENERAL_PROBLEM_IMAGE.jpg" alt="Water Problem Image" class="section-image">
+                </div>
+                <div class="split-right text-content box-content">
+                    <h2>General Problem</h2>
+                    <p>The global water situation remains critical: 1.8 billion people still lack access to drinking water on-premises. This global deficit is further aggravated by the fact that approximately 10% of the world's population lives in countries facing high or critical water stress.</p>
+                    <p>Water-related disasters have been the most destructive over the past 50 years, accounting for 70% of all deaths caused by natural disasters. Furthermore, the primary consumption of this resource is driven not by domestic needs, but by agriculture, which accounts for 72% of all freshwater withdrawals worldwide.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section statistics-section">
+            <div class="split-layout reverse-mobile">
+                <div class="split-left text-content box-content">
+                    <h2>Statistics Overview</h2>
+                    <p>Globally, about <strong>73%</strong> of water sources are natural and relatively clean.</p>
+                    <p>However, <strong>21%</strong> are seriously disturbed, harming ecosystems and safety. Another <strong>6%</strong> have severe pollution levels.</p>
+                    <p>This shows we must take action now to protect our clean water for the future!</p>
+                </div>
+                <div class="split-right image-wrapper">
+                    <img src="STATISTICS_IMAGE.png" alt="Statistics Chart" class="section-image chart-image">
+                </div>
+            </div>
+        </section>
+
+        <section class="action-section">
+            <button class="minigame-btn">Mini Game</button>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const chartImage = document.querySelector('.chart-image');
+            if(chartImage) {
+                chartImage.addEventListener('click', function() {
+                    this.classList.toggle('zoomed');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

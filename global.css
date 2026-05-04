@@ -1,0 +1,70 @@
+/* Global Resets & Variables */
+:root {
+    --bg-color: #F4F1EA;
+    --light-blue: #A7D8F5;
+    --main-blue: #6EC1E4;
+    --accent-blue: #2F80ED;
+    --text-dark: #2C3E50;
+    --text-light: #F4F1EA;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 18px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, .subtitle, .title-word1, .title-word2 {
+    font-family: var(--font-heading);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.floating {
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Buttons Base */
+button {
+    font-family: var(--font-body);
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.3s ease;
+}

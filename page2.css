@@ -1,0 +1,332 @@
+/* Page 2 Specific Styles */
+.page2-body {
+    background-color: transparent;
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Rotating Earth Background */
+.earth-bg {
+    position: fixed;
+    top: -20vh;
+    right: -20vw;
+    width: 80vw;
+    height: 80vw;
+    background-image: url('EARTH_IMAGE.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+    animation: rotateEarth 40s linear infinite;
+}
+
+@keyframes rotateEarth {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Soft Educational Background */
+.soft-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, #DFF4FF 0%, #F4F1EA 100%);
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Floating Clouds */
+.clouds-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    overflow: hidden;
+}
+
+.cloud {
+    background: #ffffff;
+    border-radius: 100px;
+    position: absolute;
+    opacity: 0.15;
+}
+
+.cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.cloud1 {
+    width: 160px; height: 50px;
+    top: 10%; left: -200px;
+    animation: moveClouds 35s linear infinite;
+}
+.cloud1::before { width: 70px; height: 70px; top: -30px; left: 25px; }
+.cloud1::after { width: 100px; height: 100px; top: -50px; right: 25px; }
+
+.cloud2 {
+    width: 120px; height: 40px;
+    top: 30%; left: -150px;
+    animation: moveClouds 28s linear infinite;
+    animation-delay: -15s;
+    opacity: 0.12;
+}
+.cloud2::before { width: 50px; height: 50px; top: -20px; left: 15px; }
+.cloud2::after { width: 70px; height: 70px; top: -35px; right: 20px; }
+
+.cloud3 {
+    width: 180px; height: 55px;
+    top: 15%; left: -250px;
+    animation: moveClouds 32s linear infinite;
+    animation-delay: -8s;
+    opacity: 0.18;
+}
+.cloud3::before { width: 80px; height: 80px; top: -40px; left: 30px; }
+.cloud3::after { width: 110px; height: 110px; top: -50px; right: 30px; }
+
+.cloud4 {
+    width: 100px; height: 35px;
+    top: 40%; left: -120px;
+    animation: moveClouds 25s linear infinite;
+    animation-delay: -20s;
+    opacity: 0.1;
+}
+.cloud4::before { width: 45px; height: 45px; top: -20px; left: 15px; }
+.cloud4::after { width: 60px; height: 60px; top: -30px; right: 15px; }
+
+/* Cloud Animation: horizontal movement */
+@keyframes moveClouds {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 300px)); }
+}
+
+/* Gentle Waves Layering */
+.waves-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15vw;
+    min-height: 100px;
+    max-height: 200px;
+    overflow: hidden;
+}
+
+.wave {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 20px);
+}
+
+.wave-layer1 {
+    fill: #A7D8F5;
+    opacity: 0.7;
+    animation: waveMotion1 8s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.wave-layer2 {
+    fill: #6EC1E4;
+    opacity: 0.6;
+    animation: waveMotion2 10s ease-in-out infinite;
+    animation-delay: -4s;
+    transform-origin: bottom center;
+}
+
+.wave-layer3 {
+    fill: #DFF4FF;
+    opacity: 0.4;
+    animation: waveMotion1 7s ease-in-out infinite;
+    animation-delay: -2s;
+    transform-origin: bottom center;
+}
+
+/* Wave Animation: smooth gentle motion */
+@keyframes waveMotion1 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+}
+
+@keyframes waveMotion2 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.page2-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 5%;
+}
+
+/* Header & Category Buttons */
+.page2-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    padding-top: 2rem;
+}
+
+.main-title {
+    font-size: 4rem;
+    color: var(--main-blue);
+    margin-bottom: 2rem;
+}
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.cat-btn {
+    background-color: var(--light-blue);
+    color: var(--text-dark);
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(167, 216, 245, 0.4);
+}
+
+.cat-btn:hover {
+    background-color: var(--main-blue);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Sections Layout */
+.content-section {
+    margin-bottom: 5rem;
+}
+
+.split-layout {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.split-left, .split-right {
+    flex: 1;
+}
+
+.image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.section-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.section-image:hover {
+    transform: scale(1.02);
+}
+
+.chart-image {
+    /* Style specifically for the statistics chart */
+    background-color: white;
+    padding: 1rem;
+    cursor: zoom-in;
+    transition: all 0.3s ease;
+}
+
+.chart-image.zoomed {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90vw;
+    max-height: 90vh;
+    width: auto;
+    z-index: 1000;
+    box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.7);
+    cursor: zoom-out;
+}
+
+.section-image.chart-image.zoomed:hover {
+    transform: translate(-50%, -50%);
+}
+
+/* Box Content (Text areas) */
+.box-content {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(110, 193, 228, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.box-content h2 {
+    color: var(--accent-blue);
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.box-content p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    color: #4a5568;
+}
+
+.box-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Action Section / Mini Game */
+.action-section {
+    text-align: center;
+    margin: 4rem 0 6rem 0;
+}
+
+.minigame-btn {
+    background: linear-gradient(135deg, var(--main-blue), var(--accent-blue));
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 20px 48px;
+    border-radius: 50px;
+    box-shadow: 0 10px 20px rgba(47, 128, 237, 0.3);
+    letter-spacing: 1px;
+}
+
+.minigame-btn:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 15px 25px rgba(47, 128, 237, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .split-layout {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .reverse-mobile {
+        flex-direction: column-reverse;
+    }
+    .main-title {
+        font-size: 3rem;
+    }
+    .box-content {
+        padding: 2rem;
+    }
+}
