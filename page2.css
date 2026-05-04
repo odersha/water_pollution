@@ -361,7 +361,7 @@
     font-size: 1.5rem;
     font-weight: 600;
     padding: 20px 48px;
-    border-radius: 50px;
+    border-radius: 25px;
     box-shadow: 0 10px 20px rgba(47, 128, 237, 0.3);
     border: none;
     cursor: pointer;
@@ -371,8 +371,8 @@
 }
 
 .prevention-action-btn:hover {
-    transform: scale(1.05) translateY(-2px);
-    box-shadow: 0 15px 25px rgba(47, 128, 237, 0.5);
+    transform: scale(1.05);
+    box-shadow: 0 15px 25px rgba(47, 128, 237, 0.4);
 }
 
 .prevention-content {
@@ -422,29 +422,41 @@
 .prevention-desc {
     opacity: 0;
     visibility: hidden;
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 20px);
-    transform: translateY(-50%) translateX(-10px);
-    background: #ffffff;
+    max-height: 0;
+    margin-top: 0;
+    padding: 0 14px;
+    background: transparent;
     color: #4a5568;
-    padding: 1.2rem;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-    width: 250px;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    width: 100%;
+    font-size: 15px;
+    line-height: 1.5;
     font-weight: 400;
-    transition: all 0.3s ease;
-    z-index: 10;
-    border: 1px solid #EAF6FB;
+    transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease, padding 0.4s ease, background 0.4s ease;
+    border-radius: 12px;
+    box-shadow: none;
     pointer-events: none;
 }
 
-.prevention-item:hover .prevention-desc {
+@media (hover: hover) and (pointer: fine) {
+    .prevention-item:hover .prevention-desc {
+        opacity: 1;
+        visibility: visible;
+        max-height: 400px;
+        margin-top: 1rem;
+        padding: 14px;
+        background: #F8FBFF;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+}
+
+.prevention-item.active .prevention-desc {
     opacity: 1;
     visibility: visible;
-    transform: translateY(-50%) translateX(0);
+    max-height: 400px;
+    margin-top: 1rem;
+    padding: 14px;
+    background: #F8FBFF;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 /* Responsive */
@@ -472,28 +484,5 @@
     .prevention-action-btn {
         font-size: 1.2rem;
         padding: 16px 32px;
-    }
-    .prevention-desc {
-        position: static;
-        opacity: 0;
-        visibility: hidden;
-        height: 0;
-        transform: none;
-        width: 100%;
-        margin-top: 1rem;
-        padding: 0;
-        box-shadow: none;
-        border: none;
-        background: transparent;
-    }
-
-    .prevention-item:hover .prevention-desc,
-    .prevention-item:active .prevention-desc {
-        opacity: 1;
-        visibility: visible;
-        height: auto;
-        padding: 1rem 0 0 0;
-        border-top: 1px solid #DFF4FF;
-        border-radius: 0;
     }
 }

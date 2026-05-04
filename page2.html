@@ -137,27 +137,27 @@
                     <ul class="prevention-list">
                         <li class="prevention-item">
                             <span class="prevention-title">1. Pick up litter and throw it away in a bin</span>
-                            <div class="prevention-desc">Litter left on the ground can easily end up in rivers and oceans. Always put trash in the bin to keep water clean. Small actions can protect animals and nature.</div>
+                            <div class="prevention-desc">When trash is left on the ground, it can easily be washed into rivers and oceans. Throwing litter in the bin helps keep water clean and protects animals. Small actions like this can make a big difference.</div>
                         </li>
                         <li class="prevention-item">
                             <span class="prevention-title">2. Don't pour fat, oil, or grease down the sink</span>
-                            <div class="prevention-desc">Oil and grease can block pipes and pollute water systems. They are very hard to remove once they enter the water. Always dispose of them properly in the trash.</div>
+                            <div class="prevention-desc">Oil and grease can block pipes and end up polluting water systems. They are very difficult to clean once they enter the environment. Always dispose of them in the trash instead.</div>
                         </li>
                         <li class="prevention-item">
                             <span class="prevention-title">3. Save water</span>
-                            <div class="prevention-desc">Using less water helps protect our natural resources. It also reduces the amount of wastewater that needs to be cleaned. Every drop you save makes a difference.</div>
+                            <div class="prevention-desc">Using less water helps protect the Earth’s limited freshwater supply. It also reduces the amount of water that needs to be cleaned and treated. Saving water is an easy way to help the planet.</div>
                         </li>
                         <li class="prevention-item">
                             <span class="prevention-title">4. Picking up trash</span>
-                            <div class="prevention-desc">Trash in the environment often ends up in water sources. Picking it up helps prevent pollution and protects wildlife. Clean surroundings lead to cleaner water.</div>
+                            <div class="prevention-desc">Trash in streets or nature often ends up in water sources. Cleaning it up helps prevent pollution and protects wildlife. A clean environment leads to cleaner water.</div>
                         </li>
                         <li class="prevention-item">
                             <span class="prevention-title">5. Take shorter showers and no taps running</span>
-                            <div class="prevention-desc">Long showers waste a lot of water every day. Turning off taps while brushing teeth also saves water. These habits are easy but very important.</div>
+                            <div class="prevention-desc">Long showers waste a lot of clean water every day. Turning off taps while brushing teeth also saves a lot of water. These simple habits help protect water resources.</div>
                         </li>
                         <li class="prevention-item">
                             <span class="prevention-title">6. Saving rainwater</span>
-                            <div class="prevention-desc">Rainwater can be collected and reused for plants or cleaning. This reduces the need for fresh water. It is a simple way to help the environment.</div>
+                            <div class="prevention-desc">Rainwater can be collected and reused for plants or cleaning. This reduces the need for fresh drinking water. It is a simple and effective way to help the environment.</div>
                         </li>
                     </ul>
                 </div>
@@ -186,6 +186,17 @@
                     preventionContent.classList.toggle('show');
                 });
             }
+
+            const preventionItems = document.querySelectorAll('.prevention-item');
+            preventionItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    preventionItems.forEach(i => i.classList.remove('active'));
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
         });
     </script>
 </body>
