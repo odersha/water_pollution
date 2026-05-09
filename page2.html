@@ -56,6 +56,13 @@
             </svg>
         </div>
     </div>
+    <nav class="side-nav" id="side-nav">
+        <ul>
+            <li><a href="#general-problem" class="nav-link">General Problem</a></li>
+            <li><a href="#effects" class="nav-link">Effects on human health and environment</a></li>
+            <li><a href="#what-i-can-do" class="nav-link">What I Can Do</a></li>
+        </ul>
+    </nav>
 
     <div class="page-container page2-container">
         
@@ -83,7 +90,7 @@
             </div>
         </section>
 
-        <section class="content-section general-problem-section">
+        <section class="content-section general-problem-section" id="general-problem">
             <div class="split-layout">
                 <div class="split-left image-wrapper">
                     <img src="GENERAL_PROBLEM_IMAGE.jpg" alt="Water Problem Image" class="section-image">
@@ -96,9 +103,9 @@
             </div>
         </section>
 
-        <section class="content-section effects-section">
+        <section class="content-section effects-section" id="effects">
             <div class="effects-grid">
-                <div class="effect-card">
+                <div class="effect-card" id="env-effects">
                     <h3>Effects on environment</h3>
                     <p>Healthy water ecosystems depend on many living things such as plants, animals, and tiny organisms working together. If one part is damaged, it can affect the whole system.</p>
                     <p>When pollution adds too many nutrients into water, algae can grow very quickly. This is called an algal bloom. It uses up oxygen in the water, which fish and other animals need to survive. Sometimes this creates “dead zones,” where almost no life can exist.</p>
@@ -106,7 +113,7 @@
                     <p>Plastic and other trash in the ocean is another serious problem. Animals can get trapped in it or mistake it for food, which can injure or kill them.</p>
                     <p>Oceans are also becoming more acidic because they absorb about 25% of carbon pollution from burning fossil fuels. This makes it harder for sea animals like corals and shellfish to build and keep their shells.</p>
                 </div>
-                <div class="effect-card">
+                <div class="effect-card" id="health-effects">
                     <h3>Effects on human health</h3>
                     <p>Water pollution is very dangerous because it can seriously affect human health. Contaminated water can cause illness and, in severe cases, even death. Every year, millions of people become sick from unsafe water. People living near factories, farms, or polluted areas are often at higher risk.</p>
                     <p>One major cause of water-related diseases is microorganisms such as bacteria and viruses found in waste. These can lead to serious illnesses like cholera and typhoid. Even in developed countries, pollution from agriculture, cities, and damaged water systems can make drinking water unsafe.</p>
@@ -130,7 +137,7 @@
             </div>
         </section>
 
-        <section class="content-section prevention-section">
+        <section class="content-section prevention-section" id="what-i-can-do">
             <div class="prevention-container">
                 <button class="prevention-action-btn" id="preventionToggleBtn">What I Can do to prevent water pollution?</button>
                 <div class="prevention-content" id="preventionContent">
@@ -196,6 +203,32 @@
                         item.classList.add('active');
                     }
                 });
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('#general-problem, #effects, #what-i-can-do');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if(link.getAttribute('href') === '#' + entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
             });
         });
     </script>
