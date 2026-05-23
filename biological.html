@@ -9,15 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="page2.css">
-    <style>
-        .types-page-container { max-width: 1000px; margin: 0 auto; padding: 2rem 5%; position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
-        .back-nav { position: absolute; top: 2rem; left: 5%; }
-        .back-btn { display: inline-block; padding: 10px 20px; background: rgba(255,255,255,0.7); border-radius: 50px; color: var(--accent-blue); text-decoration: none; font-weight: 600; box-shadow: 0 4px 10px rgba(110, 193, 228, 0.2); transition: all 0.3s ease; backdrop-filter: blur(5px); }
-        .back-btn:hover { transform: translateX(-5px); background: #fff; box-shadow: 0 6px 15px rgba(110, 193, 228, 0.3); }
-        .type-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); padding: 4rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(47, 128, 237, 0.2); border-left: 10px solid #27AE60; margin-top: 2rem; }
-        .type-card h2 { color: #27AE60; font-size: 3.5rem; margin-bottom: 2rem; text-align: center; }
-        .type-card p { font-size: 1.4rem; line-height: 1.9; color: #4a5568; text-align: center; }
-    </style>
 </head>
 <body class="page2-body fade-in">
     <!-- Soft Educational Background -->
@@ -33,14 +24,22 @@
         </div>
     </div>
 
-    <div class="types-page-container">
-        <div class="back-nav">
-            <a href="page2.html" class="back-btn">← Back to Overview</a>
-        </div>
-        <div class="type-card">
-            <h2>Biological Water Pollution</h2>
-            <p>Biological contamination includes vital pollutants such as pathogenic bacteria, viruses, and parasites. The sources of these pollutants are human and animal excreta. They are transferred to the water when it mixes with sewage or agricultural drainage water, causing human infection with many diseases such as cholera. Therefore, sterilizers such as chlorine must be used to eliminate these pollutants in drinking water.</p>
-        </div>
+    <div class="page-container page2-container">
+        <header class="page2-header" style="position: relative; margin-bottom: 2rem;">
+            <div style="position: absolute; left: 0; top: 0;">
+                <a href="page2.html" class="cat-btn">← Back to Overview</a>
+            </div>
+            <h1 class="main-title">Biological Water Pollution</h1>
+        </header>
+
+        <section class="content-section">
+            <div class="split-layout">
+                <div class="split-left text-content box-content" style="flex: 1;">
+                    <h2>What is Biological Pollution?</h2>
+                    <p>Biological contamination includes vital pollutants such as pathogenic bacteria, viruses, and parasites. The sources of these pollutants are human and animal excreta. They are transferred to the water when it mixes with sewage or agricultural drainage water, causing human infection with many diseases such as cholera. Therefore, sterilizers such as chlorine must be used to eliminate these pollutants in drinking water.</p>
+                </div>
+            </div>
+        </section>
     </div>
 </body>
 </html>
