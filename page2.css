@@ -199,6 +199,8 @@
     font-size: 1.1rem;
     font-weight: 500;
     box-shadow: 0 4px 10px rgba(167, 216, 245, 0.4);
+    text-decoration: none;
+    display: inline-block;
 }
 
 .cat-btn:hover {
@@ -291,6 +293,19 @@
 
 .box-content p:last-child {
     margin-bottom: 0;
+}
+
+/* Align text boxes with images in statistics sections */
+.statistics-section .split-layout,
+.kid-stats-section .split-layout {
+    align-items: stretch;
+}
+
+.statistics-section .box-content,
+.kid-stats-section .box-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 /* Effects Section */

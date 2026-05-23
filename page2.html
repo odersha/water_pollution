@@ -64,6 +64,7 @@
         <ul>
             <li><a href="#general-problem" class="nav-link">General Problem</a></li>
             <li><a href="#effects" class="nav-link">Effects on human health and environment</a></li>
+            <li><a href="#statistic" class="nav-link">Statistic</a></li>
             <li><a href="#what-i-can-do" class="nav-link">What I Can Do</a></li>
         </ul>
     </nav>
@@ -74,9 +75,9 @@
             <h1 class="main-title">Water Pollution</h1>
 
             <nav class="category-buttons">
-                <button class="cat-btn">Physical</button>
-                <button class="cat-btn">Biological</button>
-                <button class="cat-btn">Chemical</button>
+                <a href="physical.html" class="cat-btn">Physical</a>
+                <a href="biological.html" class="cat-btn">Biological</a>
+                <a href="chemical.html" class="cat-btn">Chemical</a>
             </nav>
         </header>
 
@@ -120,35 +121,15 @@
             <div class="effects-grid">
                 <div class="effect-card" id="env-effects">
                     <h3>Effects on environment</h3>
-                    <p>Healthy water ecosystems depend on many living things such as plants, animals, and tiny organisms
-                        working together. If one part is damaged, it can affect the whole system.</p>
-                    <p>When pollution adds too many nutrients into water, algae can grow very quickly. This is called an
-                        algal bloom. It uses up oxygen in the water, which fish and other animals need to survive.
-                        Sometimes this creates “dead zones,” where almost no life can exist.</p>
-                    <p>Chemicals and heavy metals from factories can also pollute water. These substances are toxic and
-                        can harm animals by affecting their growth, health, and ability to reproduce. They can also move
-                        through the food chain, so bigger fish like tuna end up storing harmful chemicals.</p>
-                    <p>Plastic and other trash in the ocean is another serious problem. Animals can get trapped in it or
-                        mistake it for food, which can injure or kill them.</p>
-                    <p>Oceans are also becoming more acidic because they absorb about 25% of carbon pollution from
-                        burning fossil fuels. This makes it harder for sea animals like corals and shellfish to build
-                        and keep their shells.</p>
+                    <p>Water pollution severely damages healthy ecosystems by throwing plants, animals, and tiny organisms out of balance. Harmful chemicals and heavy metals can enter the food chain, causing long-term damage to marine wildlife. Furthermore, nutrient pollution creates toxic algal blooms that use up oxygen and form dangerous "dead zones". Plastic waste and increasing ocean acidity also constantly threaten to injure animals and destroy our vital coral reefs.</p>
                 </div>
                 <div class="effect-card" id="health-effects">
                     <h3>Effects on human health</h3>
-                    <p>Water pollution is very dangerous because it can seriously affect human health. Contaminated
-                        water can cause illness and, in severe cases, even death. Every year, millions of people become
-                        sick from unsafe water. People living near factories, farms, or polluted areas are often at
-                        higher risk.</p>
-                    <p>One major cause of water-related diseases is microorganisms such as bacteria and viruses found in
-                        waste. These can lead to serious illnesses like cholera and typhoid. Even in developed
-                        countries, pollution from agriculture, cities, and damaged water systems can make drinking water
-                        unsafe.</p>
-                    <p>Chemicals in water are also a major threat. Substances like heavy metals and pesticides can enter
-                        water supplies and cause long-term health problems, especially for children and pregnant women.
-                    </p>
-                    <p>Even recreational water can be risky. Swimming in polluted water may lead to skin infections, eye
-                        irritation, and respiratory problems.</p>
+                    <p>Contaminated water is highly dangerous and causes millions of people to become seriously ill every year. Waterborne microorganisms like bacteria and viruses can lead to deadly diseases such as cholera, while harmful chemicals create long-term health risks for vulnerable populations. Even swimming in polluted recreational waters can result in severe skin infections and respiratory issues.</p>
+                </div>
+                <div class="effect-card" id="economy-effects">
+                    <h3>Economy</h3>
+                    <p>Polluted water can have many negative effects on the economy. It directly impacts sectors such as commercial fishing, recreational businesses, tourism and even property values, all of which rely heavily on clean water. Polluted drinking water can also cause treatment costs to rise, which in turn makes the cost of drinking water rise as well.</p>
                 </div>
             </div>
         </section>
@@ -168,7 +149,7 @@
             </div>
         </section>
 
-        <section class="content-section kid-stats-section">
+        <section class="content-section kid-stats-section" id="statistic">
             <div class="split-layout">
                 <div class="split-left text-content box-content">
                     <h2>Water Pollution In Numbers!</h2>
@@ -264,7 +245,7 @@
             });
 
             const navLinks = document.querySelectorAll('.nav-link');
-            const sections = document.querySelectorAll('#general-problem, #effects, #what-i-can-do');
+            const sections = document.querySelectorAll('#general-problem, #effects, #statistic, #what-i-can-do');
 
             const observerOptions = {
                 root: null,
@@ -288,6 +269,7 @@
             sections.forEach(section => {
                 observer.observe(section);
             });
+
         });
     </script>
 </body>
