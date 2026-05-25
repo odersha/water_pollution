@@ -6,6 +6,26 @@
     min-height: 100vh;
 }
 
+.hidden {
+    display: none !important;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cat-btn {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+
 /* Rotating Earth Background */
 .earth-bg {
     position: fixed;
@@ -209,6 +229,17 @@
     transform: translateY(-3px);
 }
 
+/* SOURCES THEME */
+body.sources-theme .soft-background {
+    background: linear-gradient(180deg, #EBF8FF 0%, #BEE3F8 100%);
+}
+
+body.sources-theme .wave-layer1 { fill: #2B6CB0; opacity: 0.3; }
+body.sources-theme .wave-layer2 { fill: #3182CE; opacity: 0.2; }
+body.sources-theme .wave-layer3 { fill: #63B3ED; opacity: 0.15; }
+
+body.sources-theme .main-title { color: #2A4365; }
+
 /* Sections Layout */
 .content-section {
     margin-bottom: 5rem;
@@ -361,6 +392,26 @@
 .minigame-btn:hover {
     transform: scale(1.05) translateY(-5px);
     box-shadow: 0 15px 25px rgba(47, 128, 237, 0.4);
+}
+
+.sources-link-btn {
+    display: inline-block;
+    background: transparent;
+    color: var(--main-blue);
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: 2px solid var(--main-blue);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.sources-link-btn:hover {
+    background: var(--main-blue);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(47, 128, 237, 0.2);
 }
 
 /* Prevention Section */
@@ -572,4 +623,237 @@
         font-size: 0.9rem;
         padding: 8px 12px;
     }
+}
+
+/* =========================================
+   THEMATIC THEMES (Physical, Bio, Chemical)
+   ========================================= */
+
+/* PHYSICAL POLLUTION THEME */
+body.physical-theme .soft-background {
+    background: linear-gradient(180deg, #E2E8F0 0%, #CBD5E0 100%);
+}
+
+body.physical-theme .wave-layer1 { fill: #4A5568; opacity: 0.4; }
+body.physical-theme .wave-layer2 { fill: #718096; opacity: 0.3; }
+body.physical-theme .wave-layer3 { fill: #A0AEC0; opacity: 0.2; }
+
+body.physical-theme .main-title { color: #2D3748; }
+body.physical-theme .box-content h2 { color: #2D3748; border-bottom: 2px solid #CBD5E0; padding-bottom: 0.5rem; }
+
+/* Physical Objects (Debris) */
+.debris {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    pointer-events: none;
+    animation: floatingDebris 20s linear infinite;
+}
+
+@keyframes floatingDebris {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { transform: translate(100vw, -100vh) rotate(360deg); opacity: 0; }
+}
+
+/* BIOLOGICAL POLLUTION THEME */
+body.biological-theme .soft-background {
+    background: linear-gradient(180deg, #F0FFF4 0%, #C6F6D5 100%);
+}
+
+body.biological-theme .wave-layer1 { fill: #2F855A; opacity: 0.3; }
+body.biological-theme .wave-layer2 { fill: #48BB78; opacity: 0.2; }
+body.biological-theme .wave-layer3 { fill: #9AE6B4; opacity: 0.15; }
+
+body.biological-theme .main-title { color: #22543D; }
+body.biological-theme .box-content h2 { color: #276749; }
+
+/* Bio Objects (Bacteria/Cells) */
+.bio-particle {
+    position: absolute;
+    background: rgba(47, 133, 90, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pulseBio 15s ease-in-out infinite;
+}
+
+@keyframes pulseBio {
+    0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.1; }
+    50% { transform: scale(1.5) translate(50px, 30px); opacity: 0.3; }
+}
+
+/* CHEMICAL POLLUTION THEME */
+body.chemical-theme .soft-background {
+    background: linear-gradient(180deg, #FAF5FF 0%, #E9D8FD 100%);
+}
+
+body.chemical-theme .wave-layer1 { fill: #553C9A; opacity: 0.4; }
+body.chemical-theme .wave-layer2 { fill: #805AD5; opacity: 0.3; }
+body.chemical-theme .wave-layer3 { fill: #B794F4; opacity: 0.2; }
+
+body.chemical-theme .main-title { color: #44337A; }
+body.chemical-theme .box-content h2 { color: #553C9A; }
+
+/* Chemical Objects (Bubbles/Molecules) */
+.chem-bubble {
+    position: absolute;
+    background: rgba(128, 90, 213, 0.15);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+    animation: washChem 12s ease-in-out infinite;
+}
+
+@keyframes washChem {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    20% { opacity: 0.4; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+
+/* Sources Page Styles */
+.sources-container {
+    padding-top: 4rem;
+    text-align: center;
+}
+
+.sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.source-btn {
+    background: white;
+    color: var(--text-dark);
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border: 1px solid rgba(110, 193, 228, 0.2);
+    box-shadow: 0 8px 20px rgba(110, 193, 228, 0.1);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+}
+
+.source-btn::before {
+    content: '📚';
+    font-size: 2.5rem;
+}
+
+.source-btn:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(110, 193, 228, 0.2);
+    border-color: var(--main-blue);
+    color: var(--main-blue);
+}
+
+/* Miss Webb Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: white;
+    padding: 3rem;
+    border-radius: 30px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    transform: scale(0.8);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.show .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h2 {
+    color: var(--main-blue);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.modal-content p {
+    color: #4a5568;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.modal-checkbox-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    cursor: pointer;
+    font-weight: 500;
+    color: #2D3748;
+}
+
+.modal-checkbox-container input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.modal-btn {
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.modal-btn.yes {
+    background: var(--main-blue);
+    color: white;
+}
+
+.modal-btn.no {
+    background: #edf2f7;
+    color: #4a5568;
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.modal-btn.yes:hover {
+    background: var(--accent-blue);
 }

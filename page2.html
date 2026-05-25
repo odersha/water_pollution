@@ -33,6 +33,9 @@
 <body class="page2-body fade-in">
     <!-- Soft Educational Background -->
     <div class="soft-background">
+        <!-- Decoration Overlay for dynamic themes -->
+        <div class="decoration-overlay" id="decoration-overlay"></div>
+
         <!-- Rotating Earth Background -->
         <div class="earth-bg"></div>
 
@@ -72,152 +75,203 @@
     <div class="page-container page2-container">
 
         <header class="page2-header">
-            <h1 class="main-title">Water Pollution</h1>
+            <h1 class="main-title" id="page-title">Water Pollution</h1>
 
-            <nav class="category-buttons">
-                <a href="physical.html" class="cat-btn">Physical</a>
-                <a href="biological.html" class="cat-btn">Biological</a>
-                <a href="chemical.html" class="cat-btn">Chemical</a>
+            <nav class="category-buttons" id="category-nav">
+                <button class="cat-btn" data-type="physical">Physical</button>
+                <button class="cat-btn" data-type="biological">Biological</button>
+                <button class="cat-btn" data-type="chemical">Chemical</button>
             </nav>
+            <div id="back-nav" class="hidden" style="margin-top: 1rem;">
+                <button class="cat-btn" id="back-btn">← Back to Overview</button>
+            </div>
         </header>
 
-        <section class="content-section what-is-water-pollution-section">
-            <div class="split-layout reverse-mobile">
-                <div class="split-left text-content box-content">
-                    <h2>What is water pollution?</h2>
-                    <p>Water pollution happens when harmful things like chemicals, trash, or germs get into water. This
-                        makes rivers, lakes, and oceans dirty and unsafe for people, animals, and plants.</p>
-                    <p>It is a serious global problem. Dirty water can make people very sick and even cause death. At
-                        the same time, clean drinking water is limited—less than 1% of Earth’s freshwater is available
-                        for us to use.</p>
-                    <p>If we don’t protect our water, the problem will get worse. In the future, people will need much
-                        more clean water, and it may become harder to find.</p>
+        <div id="main-view">
+            <section class="content-section what-is-water-pollution-section">
+                <div class="split-layout reverse-mobile">
+                    <div class="split-left text-content box-content">
+                        <h2>What is water pollution?</h2>
+                        <p>Water pollution happens when harmful things like chemicals, trash, or germs get into water.
+                            This
+                            makes rivers, lakes, and oceans dirty and unsafe for people, animals, and plants.</p>
+                        <p>It is a serious global problem. Dirty water can make people very ill and even cause death. At
+                            the same time, clean drinking water is limited—less than 1% of Earth’s freshwater is
+                            available
+                            for us to use.</p>
+                        <p>If we don’t protect our water, the problem will get worse. In the future, people will need
+                            much
+                            more clean water, and it may become harder to find.</p>
+                    </div>
+                    <div class="split-right image-wrapper">
+                        <img src="wpimage2.jpg" alt="What is Water Pollution" class="section-image">
+                    </div>
                 </div>
-                <div class="split-right image-wrapper">
-                    <img src="wpimage2.jpg" alt="What is Water Pollution" class="section-image">
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="content-section general-problem-section" id="general-problem">
-            <div class="split-layout">
-                <div class="split-left image-wrapper">
-                    <img src="GENERAL_PROBLEM_IMAGE.jpg" alt="Water Problem Image" class="section-image">
+            <section class="content-section general-problem-section" id="general-problem">
+                <div class="split-layout">
+                    <div class="split-left image-wrapper">
+                        <img src="GENERAL_PROBLEM_IMAGE.jpg" alt="Water Problem Image" class="section-image">
+                    </div>
+                    <div class="split-right text-content box-content">
+                        <h2>General Problem</h2>
+                        <p>The global water situation remains critical: 1.8 billion people still lack access to drinking
+                            water on-premises. This global deficit is further aggravated by the fact that approximately
+                            10%
+                            of the world's population lives in countries facing high or critical water stress.</p>
+                        <p>Water-related disasters have been the most destructive over the past 50 years, accounting for
+                            70%
+                            of all deaths caused by natural disasters. Furthermore, the primary consumption of this
+                            resource
+                            is driven not by domestic needs, but by agriculture, which accounts for 72% of all
+                            freshwater
+                            withdrawals worldwide.</p>
+                    </div>
                 </div>
-                <div class="split-right text-content box-content">
-                    <h2>General Problem</h2>
-                    <p>The global water situation remains critical: 1.8 billion people still lack access to drinking
-                        water on-premises. This global deficit is further aggravated by the fact that approximately 10%
-                        of the world's population lives in countries facing high or critical water stress.</p>
-                    <p>Water-related disasters have been the most destructive over the past 50 years, accounting for 70%
-                        of all deaths caused by natural disasters. Furthermore, the primary consumption of this resource
-                        is driven not by domestic needs, but by agriculture, which accounts for 72% of all freshwater
-                        withdrawals worldwide.</p>
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="content-section effects-section" id="effects">
-            <div class="effects-grid">
-                <div class="effect-card" id="env-effects">
-                    <h3>Effects on environment</h3>
-                    <p>Water pollution severely damages healthy ecosystems by throwing plants, animals, and tiny organisms out of balance. Harmful chemicals and heavy metals can enter the food chain, causing long-term damage to marine wildlife. Furthermore, nutrient pollution creates toxic algal blooms that use up oxygen and form dangerous "dead zones". Plastic waste and increasing ocean acidity also constantly threaten to injure animals and destroy our vital coral reefs.</p>
+            <section class="content-section effects-section" id="effects">
+                <div class="effects-grid">
+                    <div class="effect-card" id="env-effects">
+                        <h3>Effect on environment</h3>
+                        <p>Water pollution severely damages healthy ecosystems by throwing plants, animals, and tiny
+                            organisms out of balance. Harmful chemicals and heavy metals can enter the food chain,
+                            causing long-term damage to marine wildlife. Furthermore, nutrient pollution creates toxic
+                            algal blooms that use up oxygen and form dangerous "dead zones". Plastic waste and
+                            increasing ocean acidity also constantly threaten to injure animals and destroy our vital
+                            coral reefs.</p>
+                    </div>
+                    <div class="effect-card" id="health-effects">
+                        <h3>Effect on human health</h3>
+                        <p>Contaminated water is highly dangerous and causes millions of people to become seriously ill
+                            every year. Waterborne microorganisms like bacteria and viruses can lead to deadly diseases
+                            such as cholera, while harmful chemicals create long-term health risks for vulnerable
+                            populations. Even swimming in polluted recreational waters can result in severe skin
+                            infections and respiratory issues.</p>
+                    </div>
+                    <div class="effect-card" id="economy-effects">
+                        <h3>Effect on Economy</h3>
+                        <p>Polluted water can have many negative effects on the economy. It directly impacts sectors
+                            such as commercial fishing, recreational businesses, tourism and even property values, all
+                            of which rely heavily on clean water. Polluted drinking water can also cause treatment costs
+                            to rise, which in turn makes the cost of drinking water rise as well.</p>
+                    </div>
                 </div>
-                <div class="effect-card" id="health-effects">
-                    <h3>Effects on human health</h3>
-                    <p>Contaminated water is highly dangerous and causes millions of people to become seriously ill every year. Waterborne microorganisms like bacteria and viruses can lead to deadly diseases such as cholera, while harmful chemicals create long-term health risks for vulnerable populations. Even swimming in polluted recreational waters can result in severe skin infections and respiratory issues.</p>
-                </div>
-                <div class="effect-card" id="economy-effects">
-                    <h3>Economy</h3>
-                    <p>Polluted water can have many negative effects on the economy. It directly impacts sectors such as commercial fishing, recreational businesses, tourism and even property values, all of which rely heavily on clean water. Polluted drinking water can also cause treatment costs to rise, which in turn makes the cost of drinking water rise as well.</p>
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="content-section statistics-section">
-            <div class="split-layout reverse-mobile">
-                <div class="split-left text-content box-content">
-                    <h2>Statistics Overview</h2>
-                    <p>Globally, about <strong>73%</strong> of water sources are natural and relatively clean.</p>
-                    <p>However, <strong>21%</strong> are seriously disturbed, harming ecosystems and safety. Another
-                        <strong>6%</strong> have severe pollution levels.</p>
-                    <p>This shows we must take action now to protect our clean water for the future!</p>
+            <section class="content-section statistics-section" id="statistic">
+                <div class="split-layout reverse-mobile">
+                    <div class="split-left text-content box-content">
+                        <h2>Statistics Overview</h2>
+                        <p>Globally, about <strong>73%</strong> of water sources are natural and relatively clean.</p>
+                        <p>However, <strong>21%</strong> are seriously disturbed, harming ecosystems and safety. Another
+                            <strong>6%</strong> have severe pollution levels.
+                        </p>
+                        <p>This shows we must take action now to protect our clean water for the future!</p>
+                    </div>
+                    <div class="split-right image-wrapper">
+                        <img src="STATISTICS_IMAGE.png" alt="Statistics Chart" class="section-image chart-image">
+                    </div>
                 </div>
-                <div class="split-right image-wrapper">
-                    <img src="STATISTICS_IMAGE.png" alt="Statistics Chart" class="section-image chart-image">
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="content-section kid-stats-section" id="statistic">
-            <div class="split-layout">
-                <div class="split-left text-content box-content">
-                    <h2>Water Pollution In Numbers!</h2>
-                    <p>Wow, look at this! Our Earth has so much water, but only a super tiny amount is fresh and ready
-                        for us to drink. It's like having a giant swimming pool but only one small cup of water we can
-                        actually drink. Let's be water heroes and protect it together!</p>
+            <section class="content-section kid-stats-section">
+                <div class="split-layout">
+                    <div class="split-left text-content box-content">
+                        <h2>Water Pollution In Numbers!</h2>
+                        <p>Wow, look at this! Our Earth has so much water, but only a super tiny amount is fresh and
+                            ready
+                            for us to drink. It's like having a giant swimming pool but only one small cup of water we
+                            can
+                            actually drink. Let's be water heroes and protect it together!</p>
+                    </div>
+                    <div class="split-right image-wrapper">
+                        <img src="statisticwp.png" alt="Cool Water Statistics" class="section-image">
+                    </div>
                 </div>
-                <div class="split-right image-wrapper">
-                    <img src="statisticwp.png" alt="Cool Water Statistics" class="section-image">
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="content-section prevention-section" id="what-i-can-do">
-            <div class="prevention-container">
-                <button class="prevention-action-btn" id="preventionToggleBtn">What I Can do to prevent water
-                    pollution?</button>
-                <div class="prevention-content" id="preventionContent">
-                    <ul class="prevention-list">
-                        <li class="prevention-item">
-                            <span class="prevention-title">1. Pick up litter and throw it away in a bin</span>
-                            <div class="prevention-desc">When trash is left on the ground, it can easily be washed into
-                                rivers and oceans. Throwing litter in the bin helps keep water clean and protects
-                                animals. Small actions like this can make a big difference.</div>
-                        </li>
-                        <li class="prevention-item">
-                            <span class="prevention-title">2. Don't pour fat, oil, or grease down the sink</span>
-                            <div class="prevention-desc">Oil and grease can block pipes and end up polluting water
-                                systems. They are very difficult to clean once they enter the environment. Always
-                                dispose of them in the trash instead.</div>
-                        </li>
-                        <li class="prevention-item">
-                            <span class="prevention-title">3. Save water</span>
-                            <div class="prevention-desc">Using less water helps protect the Earth’s limited freshwater
-                                supply. It also reduces the amount of water that needs to be cleaned and treated. Saving
-                                water is an easy way to help the planet.</div>
-                        </li>
-                        <li class="prevention-item">
-                            <span class="prevention-title">4. Picking up trash</span>
-                            <div class="prevention-desc">Trash in streets or nature often ends up in water sources.
-                                Cleaning it up helps prevent pollution and protects wildlife. A clean environment leads
-                                to cleaner water.</div>
-                        </li>
-                        <li class="prevention-item">
-                            <span class="prevention-title">5. Take shorter showers and no taps running</span>
-                            <div class="prevention-desc">Long showers waste a lot of clean water every day. Turning off
-                                taps while brushing teeth also saves a lot of water. These simple habits help protect
-                                water resources.</div>
-                        </li>
-                        <li class="prevention-item">
-                            <span class="prevention-title">6. Saving rainwater</span>
-                            <div class="prevention-desc">Rainwater can be collected and reused for plants or cleaning.
-                                This reduces the need for fresh drinking water. It is a simple and effective way to help
-                                the environment.</div>
-                        </li>
-                    </ul>
+            <section class="content-section prevention-section" id="what-i-can-do">
+                <div class="prevention-container">
+                    <button class="prevention-action-btn" id="preventionToggleBtn">What I Can do to prevent water
+                        pollution?</button>
+                    <div class="prevention-content" id="preventionContent">
+                        <ul class="prevention-list">
+                            <li class="prevention-item">
+                                <span class="prevention-title">1. Pick up litter and throw it away in a bin</span>
+                                <div class="prevention-desc">When trash is left on the ground, it can easily be washed
+                                    into
+                                    rivers and oceans. Throwing litter in the bin helps keep water clean and protects
+                                    animals. Small actions like this can make a big difference.</div>
+                            </li>
+                            <li class="prevention-item">
+                                <span class="prevention-title">2. Don't pour fat, oil, or grease down the sink</span>
+                                <div class="prevention-desc">Oil and grease can block pipes and end up polluting water
+                                    systems. They are very difficult to clean once they enter the environment. Always
+                                    dispose of them in the trash instead.</div>
+                            </li>
+                            <li class="prevention-item">
+                                <span class="prevention-title">3. Save water</span>
+                                <div class="prevention-desc">Using less water helps protect the Earth’s limited
+                                    freshwater
+                                    supply. It also reduces the amount of water that needs to be cleaned and treated.
+                                    Saving
+                                    water is an easy way to help the planet.</div>
+                            </li>
+                            <li class="prevention-item">
+                                <span class="prevention-title">4. Picking up trash</span>
+                                <div class="prevention-desc">Trash in streets or nature often ends up in water sources.
+                                    Cleaning it up helps prevent pollution and protects wildlife. A clean environment
+                                    leads
+                                    to cleaner water.</div>
+                            </li>
+                            <li class="prevention-item">
+                                <span class="prevention-title">5. Take shorter showers and no taps running</span>
+                                <div class="prevention-desc">Long showers waste a lot of clean water every day. Turning
+                                    off
+                                    taps while brushing teeth also saves a lot of water. These simple habits help
+                                    protect
+                                    water resources.</div>
+                            </li>
+                            <li class="prevention-item">
+                                <span class="prevention-title">6. Saving rainwater</span>
+                                <div class="prevention-desc">Rainwater can be collected and reused for plants or
+                                    cleaning.
+                                    This reduces the need for fresh drinking water. It is a simple and effective way to
+                                    help
+                                    the environment.</div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section class="action-section">
-            <button class="minigame-btn">Mini Game</button>
-        </section>
+            <section class="action-section">
+                <button class="minigame-btn">Mini Game</button>
+                <div style="margin-top: 1.5rem;">
+                    <button class="sources-link-btn" data-type="sources">Sources</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sub View for Details -->
+        <div id="sub-view" class="hidden fade-in">
+            <section class="content-section detail-content">
+                <div class="split-layout">
+                    <div class="split-left" style="flex: 1; display: flex; flex-direction: column; gap: 2rem;"
+                        id="sub-view-content">
+                        <!-- Content will be injected here -->
+                    </div>
+                </div>
+            </section>
+        </div>
 
     </div>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            // Existing logic
             const chartImage = document.querySelector('.chart-image');
             if (chartImage) {
                 chartImage.addEventListener('click', function () {
@@ -270,8 +324,246 @@
                 observer.observe(section);
             });
 
+            // NEW Dynamic View Logic
+            const mainView = document.getElementById('main-view');
+            const subView = document.getElementById('sub-view');
+            const subViewContent = document.getElementById('sub-view-content');
+            const categoryNav = document.getElementById('category-nav');
+            const backNav = document.getElementById('back-nav');
+            const backBtn = document.getElementById('back-btn');
+            const sideNav = document.getElementById('side-nav');
+            const pageTitle = document.getElementById('page-title');
+            const decorationOverlay = document.getElementById('decoration-overlay');
+
+            const pollutionData = {
+                physical: {
+                    title: "Physical Water Pollution",
+                    theme: "physical-theme",
+                    content: `
+                        <div class="text-content box-content">
+                            <h2>What is Physical Pollution?</h2>
+                            <p>Physical pollution happens when things like plastic, garbage, soil, and dirty particles get into our water.</p>
+                        </div>
+                        <div class="text-content box-content">
+                            <h2>From where is it getting from?</h2>
+                            <ul style="padding-left: 1.5rem; font-size: 1rem; color: #4a5568; line-height: 1.8;">
+                                <li>Plastic bottles, bags, and garbage thrown into rivers and oceans.</li>
+                                <li>Soil and dirt washing away from farms and construction sites.</li>
+                                <li>Oil spills and other floating waste.</li>
+                                <li><strong>Examples:</strong> Trash, tiny plastics (microplastics), and dirty water.</li>
+                            </ul>
+                        </div>
+                        <div class="text-content box-content">
+                            <h2>How it affects on us?</h2>
+                            <ul style="padding-left: 1.5rem; font-size: 1rem; color: #4a5568; line-height: 1.8;">
+                                <li>It makes water dirty and unsafe to drink.</li>
+                                <li>It can harm fish and sea animals that we might eat.</li>
+                                <li>It may cause stomach problems and skin irritation.</li>
+                                <li>Tiny pieces of plastic (microplastics) can even enter our bodies through food and water.</li>
+                            </ul>
+                        </div>
+                    `,
+                    decor: `
+                        <div class="debris" style="width: 40px; height: 40px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+                        <div class="debris" style="width: 20px; height: 60px; top: 30%; left: 80%; animation-delay: -5s;"></div>
+                        <div class="debris" style="width: 50px; height: 30px; top: 70%; left: 20%; animation-delay: -10s;"></div>
+                        <div class="debris" style="width: 30px; height: 30px; top: 50%; left: 60%; animation-delay: -15s;"></div>
+                    `
+                },
+                biological: {
+                    title: "Biological Water Pollution",
+                    theme: "biological-theme",
+                    content: `
+                        <div class="text-content box-content">
+                            <h2>What is Biological Pollution?</h2>
+                            <p>Biological pollution happens when tiny living things that can make us sick, like bacteria, viruses, and parasites, get into the water along with sewage.</p>
+                        </div>
+                        <div class="text-content box-content">
+                            <h2>From where is it getting from?</h2>
+                            <ul style="padding-left: 1.5rem; font-size: 1rem; color: #4a5568; line-height: 1.8;">
+                                <li>Dirty wastewater and sewage from homes and cities.</li>
+                                <li>Animal waste from farms that washes into streams.</li>
+                                <li>Tiny bacteria and viruses that naturally grow in dirty water.</li>
+                                <li><strong>Examples:</strong> Harmful germs, parasites, and bacteria (like E. coli).</li>
+                            </ul>
+                        </div>
+                        <div class="text-content box-content">
+                            <h2>How it affects on us?</h2>
+                            <ul style="padding-left: 1.5rem; font-size: 1rem; color: #4a5568; line-height: 1.8;">
+                                <li>It causes diseases like cholera, typhoid, diarrhea, and hepatitis A.</li>
+                                <li>It can lead to vomiting, fever, and dehydration.</li>
+                                <li>It is especially dangerous for children and older people.</li>
+                            </ul>
+                        </div>
+                    `,
+                    decor: `
+                        <div class="bio-particle" style="width: 100px; height: 100px; top: 15%; left: 15%; animation-delay: 0s;"></div>
+                        <div class="bio-particle" style="width: 60px; height: 60px; top: 40%; left: 75%; animation-delay: -3s;"></div>
+                        <div class="bio-particle" style="width: 120px; height: 120px; top: 70%; left: 25%; animation-delay: -7s;"></div>
+                        <div class="bio-particle" style="width: 80px; height: 80px; top: 55%; left: 55%; animation-delay: -11s;"></div>
+                    `
+                },
+                chemical: {
+                    title: "Chemical Water Pollution",
+                    theme: "chemical-theme",
+                    content: `
+                        <div class="text-content box-content">
+                            <h2>What is Chemical Pollution?</h2>
+                            <p>Chemical pollution happens when dangerous chemicals from bug sprays (pesticides), factory waste, oil, and heavy metals (like lead or mercury) end up in our water.</p>
+                        </div>
+                        <div class="text-content box-content">
+                            <h2>From where is it getting from?</h2>
+                            <ul style="padding-left: 1.5rem; font-size: 1rem; color: #4a5568; line-height: 1.8;">
+                                <li>Dangerous chemicals and waste dumped by factories.</li>
+                                <li>Bug sprays (pesticides) and plant food (fertilizers) washing off from farms.</li>
+                                <li>Oil and fuel leaking from cars or boats.</li>
+                                <li>Heavy metals like lead and mercury getting into the water.</li>
+                                <li><strong>Examples:</strong> Toxic chemicals, bug sprays (pesticides), and industrial waste.</li>
+                            </ul>
+                        </div>
+                        <div class="text-content box-content">
+                            <h2>How it affects on us?</h2>
+                            <ul style="padding-left: 1.5rem; font-size: 1rem; color: #4a5568; line-height: 1.8;">
+                                <li>It can cause serious illnesses like cancer and kidney damage.</li>
+                                <li>It may harm our brain and nervous system.</li>
+                                <li>It can affect how children grow and develop.</li>
+                                <li>Being around these chemicals for a long time can cause other health problems when people grow up.</li>
+                            </ul>
+                        </div>
+                    `,
+                    decor: `
+                        <div class="chem-bubble" style="width: 30px; height: 30px; top: 80%; left: 20%; animation-delay: 0s;"></div>
+                        <div class="chem-bubble" style="width: 50px; height: 50px; top: 90%; left: 40%; animation-delay: -2s;"></div>
+                        <div class="chem-bubble" style="width: 20px; height: 20px; top: 85%; left: 60%; animation-delay: -4s;"></div>
+                        <div class="chem-bubble" style="width: 40px; height: 40px; top: 95%; left: 80%; animation-delay: -1s;"></div>
+                        <div class="chem-bubble" style="width: 60px; height: 60px; top: 75%; left: 50%; animation-delay: -5s;"></div>
+                    `
+                },
+                sources: {
+                    title: "Project Sources",
+                    theme: "sources-theme",
+                    content: `
+                        <div class="sources-container" style="padding-top: 0;">
+                            <p style="color: #4a5568; margin-bottom: 2rem;">Below are the verified educational resources used for this project.</p>
+                            <div class="sources-grid">
+                                <button class="source-btn" data-url="https://www.who.int/news-room/fact-sheets/detail/drinking-water#:~:text=Contaminated%20water%20and%20poor%20sanitation,in%20contact%20with%20drinking%2Dwater.">Source 1</button>
+                                <button class="source-btn" data-url="https://www.nrdc.org/stories/water-pollution-everything-you-need-know">Source 2</button>
+                                <button class="source-btn" data-url="https://www.water-pollution.org.uk/chemical-water-pollution/">Source 3</button>
+                                <button class="source-btn" data-url="https://iopscience.iop.org/article/10.1088/1755-1315/790/1/012026/pdf">Source 4</button>
+                                <button class="source-btn" data-url="https://online.ecok.edu/articles/causes-of-water-pollution/">Source 5</button>
+                                <button class="source-btn" data-url="https://www.medicalnewstoday.com/articles/water-pollution-and-human-health?">Source 6</button>
+                                <button class="source-btn" data-url="https://iere.org/how-can-water-pollution-affect-humans/?">Source 7</button>
+                            </div>
+                        </div>
+                    `,
+                    decor: ""
+                }
+            };
+
+            function showDetail(type) {
+                const data = pollutionData[type];
+                if (!data) return;
+
+                // Update content
+                subViewContent.innerHTML = data.content;
+                pageTitle.textContent = data.title;
+                decorationOverlay.innerHTML = data.decor;
+
+                // Update Theme
+                document.body.classList.remove('physical-theme', 'biological-theme', 'chemical-theme', 'sources-theme');
+                document.body.classList.add(data.theme);
+
+                // Switch Views
+                mainView.classList.add('hidden');
+                categoryNav.classList.add('hidden');
+                sideNav.classList.add('hidden');
+
+                subView.classList.remove('hidden');
+                backNav.classList.remove('hidden');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function showOverview() {
+                // Restore Overview
+                pageTitle.textContent = "Water Pollution";
+                document.body.classList.remove('physical-theme', 'biological-theme', 'chemical-theme');
+                decorationOverlay.innerHTML = '';
+
+                subView.classList.add('hidden');
+                backNav.classList.add('hidden');
+
+                mainView.classList.remove('hidden');
+                categoryNav.classList.remove('hidden');
+                sideNav.classList.remove('hidden');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Event Listeners for category buttons and sources
+            const catButtons = document.querySelectorAll('.cat-btn, .sources-link-btn');
+            catButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const type = btn.getAttribute('data-type');
+                    showDetail(type);
+                });
+            });
+
+            // Modal Logic
+            const modal = document.getElementById('miss-webb-modal');
+            const dontShowCheckbox = document.getElementById('dont-show-checkbox');
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            let currentUrl = '';
+            let skipModal = false;
+
+            subViewContent.addEventListener('click', (e) => {
+                const btn = e.target.closest('.source-btn');
+                if (btn) {
+                    currentUrl = btn.getAttribute('data-url');
+                    if (skipModal) {
+                        window.open(currentUrl, '_blank');
+                    } else {
+                        modal.classList.add('show');
+                    }
+                }
+            });
+
+            yesBtn.addEventListener('click', () => {
+                if (dontShowCheckbox.checked) skipModal = true;
+                modal.classList.remove('show');
+                if (currentUrl) window.open(currentUrl, '_blank');
+            });
+
+            noBtn.addEventListener('click', () => modal.classList.remove('show'));
+            modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+
+            backBtn.addEventListener('click', () => {
+                showOverview();
+                skipModal = false; // Reset skip preference when leaving source view
+                dontShowCheckbox.checked = false;
+            });
         });
     </script>
+
+    <!-- Miss Webb Confirmation Modal -->
+    <div class="modal-overlay" id="miss-webb-modal">
+        <div class="modal-content">
+            <h2>Are you Miss. Webb?</h2>
+            <p>If you're not Miss. Webb, please don't open this links for sources, because chromebook might start lagging because that this website is heavy.</p>
+
+            <label class="modal-checkbox-container">
+                <input type="checkbox" id="dont-show-checkbox">
+                <span>Don't show anymore</span>
+            </label>
+
+            <div class="modal-buttons">
+                <button class="modal-btn yes" id="yes-btn">Yes, I'm Miss. Webb</button>
+                <button class="modal-btn no" id="no-btn">No, I'm not</button>
+            </div>
+        </div>
+    </div>
+
 </body>
 
 </html>
