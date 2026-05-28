@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean the Ocean – Mini Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <style>
+        /* ========== BASE ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            background: #0a3d62;
+            color: #fff;
+            user-select: none;
+        }
+
+        /* ========== OCEAN BACKGROUND ========== */
+        .ocean-bg {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg,
+                #0a1f44 0%,
+                #0e3460 20%,
+                #1565a6 55%,
+                #1e88c8 80%,
+                #26a0d8 100%
+            );
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Sun rays */
+        .ocean-bg::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 500px;
+            background: conic-gradient(from 270deg at 50% 0%,
+                transparent 0deg,
+                rgba(255,220,80,0.08) 5deg,
+                transparent 10deg,
+                rgba(255,220,80,0.06) 15deg,
+                transparent 20deg,
+                rgba(255,220,80,0.05) 25deg,
+                transparent 30deg
+            );
+            pointer-events: none;
+        }
+
+        /* Bubbles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            animation: rise linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rise {
+            0%   { transform: translateY(0) scale(1); opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+        }
+
+        /* Light rays */
+        .ray {
+            position: absolute;
+            top: 0;
+            width: 3px;
+            height: 60vh;
+            background: linear-gradient(180deg, rgba(255,255,255,0.18), transparent);
+            transform-origin: top center;
+            animation: sway 6s ease-in-out infinite alternate;
+            pointer-events: none;
+            border-radius: 5px;
+        }
+
+        @keyframes sway {
+            0%   { transform: rotate(-6deg); opacity: 0.5; }
+            100% { transform: rotate(6deg);  opacity: 0.15; }
+        }
+
+        /* Seaweed */
+        .seaweed {
+            position: absolute;
+            bottom: 60px;
+            width: 18px;
+            border-radius: 50%;
+            animation: swaySeaweed 3s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes swaySeaweed {
+            0%   { transform: rotate(-10deg); transform-origin: bottom center; }
+            100% { transform: rotate(10deg);  transform-origin: bottom center; }
+        }
+
+        /* Sand floor */
+        .sand-floor {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(0deg, #c4a35a 0%, #d4b467 40%, #e8cc83 100%);
+            border-radius: 60% 60% 0 0 / 30px 30px 0 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Bubbles/foam on sand */
+        .sand-floor::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 2px, transparent 2px) 0/40px 20px;
+        }
+
+        /* ========== OVERLAY SCREENS ========== */
+        .screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(6, 25, 55, 0.88);
+            backdrop-filter: blur(14px);
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* ========== INSTRUCTIONS SCREEN ========== */
+        #instructions-screen {
+            text-align: center;
+        }
+
+        .game-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(100,200,255,0.7);
+            margin-bottom: 0.4rem;
+            letter-spacing: 1px;
+        }
+
+        .game-tagline {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .instructions-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px;
+            padding: 2rem 2.5rem;
+            max-width: 640px;
+            width: 100%;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .instructions-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #7dd9ff;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .step-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 0.93rem;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .step-num {
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2196f3, #00bcd4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .trash-preview {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .trash-preview img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+            animation: float-preview 2.5s ease-in-out infinite alternate;
+        }
+
+        .trash-preview img:nth-child(2) { animation-delay: -0.5s; }
+        .trash-preview img:nth-child(3) { animation-delay: -1s; }
+        .trash-preview img:nth-child(4) { animation-delay: -1.5s; }
+        .trash-preview img:nth-child(5) { animation-delay: -2s; }
+
+        @keyframes float-preview {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-8px); }
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 16px 52px;
+            border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0,180,219,0.45);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.06) translateY(-3px);
+            box-shadow: 0 14px 40px rgba(0,180,219,0.6);
+        }
+
+        .back-link {
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.45);
+            cursor: pointer;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+        }
+
+        .back-link:hover { color: rgba(255,255,255,0.8); }
+
+        /* ========== HUD ========== */
+        #hud {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.7rem 1.8rem;
+            background: rgba(5, 20, 50, 0.75);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        #hud.hidden { display: none; }
+
+        .hud-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hud-label {
+            font-size: 0.62rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+        }
+
+        .hud-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        #hud-timer { color: #f6d365; }
+        #hud-timer.warning { color: #ff6b6b; animation: pulse-warn 0.5s ease infinite alternate; }
+
+        @keyframes pulse-warn {
+            from { transform: scale(1); }
+            to   { transform: scale(1.15); }
+        }
+
+        /* ========== GAME ARENA ========== */
+        #game-arena {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+        }
+
+        #game-arena.hidden { display: none; }
+
+        /* ========== TRASH ITEMS ========== */
+        .trash-item {
+            position: absolute;
+            cursor: grab;
+            touch-action: none;
+            transition: filter 0.15s ease, transform 0.15s ease;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+            z-index: 20;
+        }
+
+        .trash-item:hover {
+            filter: drop-shadow(0 0 14px rgba(100,220,255,0.7)) drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+            transform: scale(1.08);
+        }
+
+        .trash-item.dragging {
+            cursor: grabbing;
+            z-index: 200;
+            filter: drop-shadow(0 0 20px rgba(100,220,255,0.9));
+            transform: scale(1.15) rotate(5deg);
+            transition: none;
+        }
+
+        .trash-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        /* Floating animation for idle trash */
+        @keyframes float-trash {
+            0%   { transform: translateY(0)   rotate(0deg); }
+            33%  { transform: translateY(-12px) rotate(4deg); }
+            66%  { transform: translateY(6px)  rotate(-3deg); }
+            100% { transform: translateY(0)   rotate(0deg); }
+        }
+
+        .trash-item.idle { animation: float-trash 3.5s ease-in-out infinite; }
+        .trash-item.idle:nth-child(2) { animation-delay: -0.7s; }
+        .trash-item.idle:nth-child(3) { animation-delay: -1.4s; }
+        .trash-item.idle:nth-child(4) { animation-delay: -2.1s; }
+        .trash-item.idle:nth-child(5) { animation-delay: -2.8s; }
+
+        /* Caught animation */
+        @keyframes catch-anim {
+            0%   { transform: scale(1.15) rotate(5deg); }
+            40%  { transform: scale(0.2) rotate(360deg); opacity: 0.5; }
+            100% { transform: scale(0) rotate(720deg); opacity: 0; }
+        }
+
+        .trash-item.caught { animation: catch-anim 0.4s ease-in forwards; pointer-events: none; }
+
+        /* ========== TRASH BIN ========== */
+        #trash-bin {
+            position: fixed;
+            bottom: 60px;
+            right: 30px;
+            width: 120px;
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        #trash-bin.hidden { display: none; }
+
+        .bin-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+        }
+
+        .bin-body {
+            width: 100px;
+            height: 115px;
+            background: linear-gradient(160deg, #2c3e50, #34495e);
+            border-radius: 8px 8px 14px 14px;
+            border: 3px solid #4a6278;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5), inset 0 2px 6px rgba(255,255,255,0.07);
+            transition: all 0.2s ease;
+            overflow: hidden;
+        }
+
+        /* Bin stripes */
+        .bin-body::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            right: 20px;
+            height: 3px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 2px;
+            box-shadow: 0 15px 0 rgba(255,255,255,0.12), 0 30px 0 rgba(255,255,255,0.12), 0 45px 0 rgba(255,255,255,0.12), 0 60px 0 rgba(255,255,255,0.12);
+        }
+
+        /* Recycle symbol */
+        .bin-body::after {
+            content: '♻';
+            position: absolute;
+            bottom: 6px;
+            width: 100%;
+            text-align: center;
+            font-size: 1.4rem;
+            opacity: 0.2;
+        }
+
+        .bin-lid {
+            width: 112px;
+            height: 20px;
+            background: linear-gradient(90deg, #4a6278, #5d7a95);
+            border-radius: 8px 8px 0 0;
+            border: 3px solid #4a6278;
+            border-bottom: none;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
+            transform-origin: bottom center;
+        }
+
+        #trash-bin.active .bin-body {
+            box-shadow: 0 0 0 4px rgba(100,255,150,0.6), 0 8px 24px rgba(0,0,0,0.5);
+            border-color: rgba(100,255,150,0.8);
+        }
+
+        #trash-bin.active .bin-lid {
+            transform: rotate(-35deg) translateY(-8px);
+        }
+
+        /* ========== SCORE POP ========== */
+        .score-pop {
+            position: absolute;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(100,255,180,0.9);
+            pointer-events: none;
+            z-index: 300;
+            animation: score-rise 0.9s ease-out forwards;
+        }
+
+        @keyframes score-rise {
+            0%   { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-80px) scale(1.3); opacity: 0; }
+        }
+
+        /* ========== END SCREEN ========== */
+        #end-screen {
+            text-align: center;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .end-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(100,255,200,0.6);
+        }
+
+        .end-subtitle {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .end-score-display {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 1.8rem 3rem;
+        }
+
+        .end-score-label {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+        }
+
+        .end-score-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #7dd9ff;
+            line-height: 1.1;
+        }
+
+        .end-score-out-of {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .end-message {
+            font-size: 1rem;
+            max-width: 400px;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.6;
+        }
+
+        .end-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 13px 36px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-2px);
+        }
+
+        /* ========== FISH DECORATION ========== */
+        .fish {
+            position: absolute;
+            pointer-events: none;
+            animation: swim linear infinite;
+            font-size: 1.4rem;
+            z-index: 2;
+        }
+
+        @keyframes swim {
+            0%   { transform: translateX(-120px) scaleX(1); }
+            49%  { transform: translateX(110vw)  scaleX(1); }
+            50%  { transform: translateX(110vw)  scaleX(-1); }
+            99%  { transform: translateX(-120px) scaleX(-1); }
+            100% { transform: translateX(-120px) scaleX(1); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ======= OCEAN BACKGROUND ======= -->
+    <div class="ocean-bg" id="ocean-bg">
+        <div class="sand-floor"></div>
+    </div>
+
+    <!-- ======= INSTRUCTIONS SCREEN ======= -->
+    <div class="screen" id="instructions-screen">
+        <div class="game-logo">🌊 Clean the Ocean!</div>
+        <div class="game-tagline">Mini Game</div>
+
+        <div class="instructions-card">
+            <h2>📋 How to Play</h2>
+            <ul class="step-list">
+                <li>
+                    <span class="step-num">1</span>
+                    <span>Trash pieces will float around in the ocean. Your job is to <strong>clean it up!</strong></span>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <span><strong>Click and drag</strong> each piece of trash and drop it into the <strong>trash bin</strong> on the bottom-right.</span>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <span>New trash keeps appearing — collect as many as you can before the <strong>45-second timer</strong> runs out!</span>
+                </li>
+                <li>
+                    <span class="step-num">4</span>
+                    <span>Each piece you collect gives you <strong>+1 point</strong>. Try to beat your best score!</span>
+                </li>
+                <li>
+                    <span class="step-num">5</span>
+                    <span>Watch out — trash moves slowly but drifts around, so grab it before it escapes!</span>
+                </li>
+            </ul>
+
+            <div class="trash-preview">
+                <img src="1fe79176166f183d80f9054da5a1e1f6-removebg-preview.png" alt="trash 1">
+                <img src="46ad2991342bbce764ccfb9c621e79f4-removebg-preview.png" alt="trash 2">
+                <img src="057527093f5909d146fd6615fbaef892-removebg-preview.png" alt="trash 3">
+                <img src="bb0ba1f048160570e3205b5f20ee6ba5-removebg-preview.png" alt="trash 4">
+                <img src="e00509529bbb2a0e9182465ed3940bb1-removebg-preview.png" alt="trash 5">
+            </div>
+        </div>
+
+        <button class="start-btn" id="start-btn">🚀 Start Cleaning!</button>
+        <button class="back-link" onclick="window.location.href='page2.html'">← Back to Water Pollution Page</button>
+    </div>
+
+    <!-- ======= HUD ======= -->
+    <div id="hud" class="hidden">
+        <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">Time Left</span>
+            <span class="hud-value" id="hud-timer">45</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">Collected</span>
+            <span class="hud-value" id="hud-collected">0</span>
+        </div>
+    </div>
+
+    <!-- ======= GAME ARENA ======= -->
+    <div id="game-arena" class="hidden"></div>
+
+    <!-- ======= TRASH BIN ======= -->
+    <div id="trash-bin" class="hidden">
+        <span class="bin-label">🗑 Trash Bin</span>
+        <div class="bin-lid"></div>
+        <div class="bin-body"></div>
+    </div>
+
+    <!-- ======= END SCREEN ======= -->
+    <div class="screen hidden" id="end-screen">
+        <div class="end-title" id="end-title">🎉 Time's Up!</div>
+        <div class="end-subtitle" id="end-subtitle">Great job cleaning the ocean!</div>
+        <div class="end-score-display">
+            <div class="end-score-label">Total Collected</div>
+            <div class="end-score-number" id="end-score">0</div>
+            <div class="end-score-out-of" id="end-out-of">pieces of trash</div>
+        </div>
+        <div class="end-message" id="end-message"></div>
+        <div class="end-btns">
+            <button class="start-btn" id="play-again-btn">🔄 Play Again</button>
+            <button class="btn-secondary" onclick="window.location.href='page2.html'">← Back to Page</button>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        /* -------- CONFIG -------- */
+        const GAME_DURATION = 45; // seconds
+        const SPAWN_INTERVAL = 2200; // ms between new trash spawns
+        const MAX_TRASH = 7; // max simultaneous trash items
+        const DRIFT_SPEED = 0.3; // pixels per frame
+
+        const TRASH_IMAGES = [
+            '1fe79176166f183d80f9054da5a1e1f6-removebg-preview.png',
+            '46ad2991342bbce764ccfb9c621e79f4-removebg-preview.png',
+            '057527093f5909d146fd6615fbaef892-removebg-preview.png',
+            'bb0ba1f048160570e3205b5f20ee6ba5-removebg-preview.png',
+            'e00509529bbb2a0e9182465ed3940bb1-removebg-preview.png',
+        ];
+
+        const END_MESSAGES = [
+            { min: 0,  msg: "Every bit helps! The ocean thanks you for trying. 🌊" },
+            { min: 5,  msg: "Good start! Keep at it — the ocean needs more heroes like you! 🐟" },
+            { min: 10, msg: "Awesome work! You made a real difference for ocean life! 🐬" },
+            { min: 15, msg: "Incredible! You're a true Ocean Protector! 🌊🦈" },
+            { min: 20, msg: "WOW! You are a LEGENDARY Ocean Champion! 🏆🌏" },
+        ];
+
+        /* -------- ELEMENTS -------- */
+        const instructionsScreen = document.getElementById('instructions-screen');
+        const endScreen          = document.getElementById('end-screen');
+        const hud                = document.getElementById('hud');
+        const gameArena          = document.getElementById('game-arena');
+        const trashBin           = document.getElementById('trash-bin');
+        const startBtn           = document.getElementById('start-btn');
+        const playAgainBtn       = document.getElementById('play-again-btn');
+        const hudScore           = document.getElementById('hud-score');
+        const hudTimer           = document.getElementById('hud-timer');
+        const hudCollected       = document.getElementById('hud-collected');
+        const endScore           = document.getElementById('end-score');
+        const endTitle           = document.getElementById('end-title');
+        const endSubtitle        = document.getElementById('end-subtitle');
+        const endMessage         = document.getElementById('end-message');
+        const oceanBg            = document.getElementById('ocean-bg');
+
+        /* -------- STATE -------- */
+        let score = 0;
+        let timeLeft = GAME_DURATION;
+        let timerInterval = null;
+        let spawnTimeout = null;
+        let driftFrame = null;
+        let trashItems = [];
+        let dragState = null; // { el, offsetX, offsetY }
+
+        /* ======== BACKGROUND SETUP ======== */
+        function buildBackground() {
+            // Clear previous dynamic elements
+            document.querySelectorAll('.bubble, .ray, .fish, .seaweed').forEach(e => e.remove());
+
+            // Bubbles
+            for (let i = 0; i < 18; i++) {
+                const b = document.createElement('div');
+                b.className = 'bubble';
+                const size = 6 + Math.random() * 18;
+                b.style.cssText = `
+                    width: ${size}px; height: ${size}px;
+                    left: ${Math.random() * 100}%;
+                    bottom: ${Math.random() * 30}%;
+                    animation-duration: ${6 + Math.random() * 10}s;
+                    animation-delay: -${Math.random() * 10}s;
+                `;
+                oceanBg.appendChild(b);
+            }
+
+            // Light rays
+            const rayColors = ['rgba(100,200,255,0.12)', 'rgba(255,255,180,0.1)', 'rgba(140,220,255,0.09)'];
+            for (let i = 0; i < 6; i++) {
+                const r = document.createElement('div');
+                r.className = 'ray';
+                r.style.cssText = `
+                    left: ${10 + i * 14}%;
+                    opacity: ${0.1 + Math.random() * 0.2};
+                    height: ${40 + Math.random() * 30}vh;
+                    background: linear-gradient(180deg, ${rayColors[i % rayColors.length]}, transparent);
+                    animation-delay: -${Math.random() * 6}s;
+                    animation-duration: ${4 + Math.random() * 4}s;
+                `;
+                oceanBg.appendChild(r);
+            }
+
+            // Fish
+            const fishEmojis = ['🐟', '🐠', '🐡', '🦑'];
+            for (let i = 0; i < 3; i++) {
+                const f = document.createElement('div');
+                f.className = 'fish';
+                f.textContent = fishEmojis[Math.floor(Math.random() * fishEmojis.length)];
+                f.style.cssText = `
+                    top: ${20 + Math.random() * 55}%;
+                    animation-duration: ${14 + Math.random() * 12}s;
+                    animation-delay: -${Math.random() * 14}s;
+                    font-size: ${1 + Math.random() * 0.8}rem;
+                    opacity: ${0.3 + Math.random() * 0.35};
+                `;
+                oceanBg.appendChild(f);
+            }
+
+            // Seaweed
+            const swColors = ['#2e7d32','#388e3c','#1b5e20','#43a047'];
+            for (let i = 0; i < 10; i++) {
+                const sw = document.createElement('div');
+                sw.className = 'seaweed';
+                const h = 40 + Math.random() * 60;
+                sw.style.cssText = `
+                    left: ${5 + i * 9 + Math.random() * 4}%;
+                    height: ${h}px;
+                    background: linear-gradient(0deg, ${swColors[i % swColors.length]}, #66bb6a);
+                    animation-delay: -${Math.random() * 3}s;
+                    animation-duration: ${2.5 + Math.random() * 2}s;
+                `;
+                oceanBg.appendChild(sw);
+            }
+        }
+
+        /* ======== TRASH SPAWNING ======== */
+        function getRandomTrashImg() {
+            return TRASH_IMAGES[Math.floor(Math.random() * TRASH_IMAGES.length)];
+        }
+
+        function spawnTrash() {
+            if (trashItems.length >= MAX_TRASH) {
+                spawnTimeout = setTimeout(spawnTrash, SPAWN_INTERVAL);
+                return;
+            }
+
+            const el = document.createElement('div');
+            el.className = 'trash-item idle';
+
+            const img = document.createElement('img');
+            img.src = getRandomTrashImg();
+            img.alt = 'ocean trash';
+            el.appendChild(img);
+
+            // Random position (avoid bin area and HUD)
+            const safeRight  = 170; // avoid bin
+            const safeTop    = 80;  // avoid HUD
+            const safeBottom = 140; // avoid sand
+
+            const maxX = window.innerWidth  - safeRight - 80;
+            const maxY = window.innerHeight - safeBottom - 80;
+            const x = 20 + Math.random() * maxX;
+            const y = safeTop + Math.random() * (maxY - safeTop);
+
+            el.style.left = x + 'px';
+            el.style.top  = y + 'px';
+
+            // Drift direction
+            const angle = Math.random() * Math.PI * 2;
+            el._dx = Math.cos(angle) * DRIFT_SPEED;
+            el._dy = Math.sin(angle) * DRIFT_SPEED;
+            el._x  = x;
+            el._y  = y;
+
+            gameArena.appendChild(el);
+            trashItems.push(el);
+
+            // Pointer events for dragging
+            el.addEventListener('pointerdown', onPointerDown);
+
+            spawnTimeout = setTimeout(spawnTrash, SPAWN_INTERVAL);
+        }
+
+        /* ======== DRIFT LOOP ======== */
+        function driftLoop() {
+            const W = window.innerWidth;
+            const H = window.innerHeight;
+
+            trashItems.forEach(el => {
+                if (el === dragState?.el) return;
+
+                el._x += el._dx;
+                el._y += el._dy;
+
+                // Bounce off edges
+                if (el._x < 0)       { el._x = 0;       el._dx *= -1; }
+                if (el._x > W - 80)  { el._x = W - 80;  el._dx *= -1; }
+                if (el._y < 80)      { el._y = 80;       el._dy *= -1; }
+                if (el._y > H - 140) { el._y = H - 140;  el._dy *= -1; }
+
+                el.style.left = el._x + 'px';
+                el.style.top  = el._y  + 'px';
+            });
+
+            driftFrame = requestAnimationFrame(driftLoop);
+        }
+
+        /* ======== DRAG ======== */
+        function onPointerDown(e) {
+            if (!dragState === null) return;
+            const el = e.currentTarget;
+            el.setPointerCapture(e.pointerId);
+
+            const rect = el.getBoundingClientRect();
+            dragState = {
+                el,
+                offsetX: e.clientX - rect.left,
+                offsetY: e.clientY - rect.top
+            };
+
+            el.classList.remove('idle');
+            el.classList.add('dragging');
+
+            e.preventDefault();
+        }
+
+        document.addEventListener('pointermove', (e) => {
+            if (!dragState) return;
+            const { el, offsetX, offsetY } = dragState;
+            const x = e.clientX - offsetX;
+            const y = e.clientY - offsetY;
+            el._x = x;
+            el._y = y;
+            el.style.left = x + 'px';
+            el.style.top  = y + 'px';
+
+            // Highlight bin when hovering over it
+            const binRect = trashBin.getBoundingClientRect();
+            const cx = e.clientX, cy = e.clientY;
+            const over = cx >= binRect.left && cx <= binRect.right && cy >= binRect.top && cy <= binRect.bottom;
+            trashBin.classList.toggle('active', over);
+        });
+
+        document.addEventListener('pointerup', (e) => {
+            if (!dragState) return;
+            const { el } = dragState;
+
+            const binRect = trashBin.getBoundingClientRect();
+            const cx = e.clientX, cy = e.clientY;
+            const dropped = cx >= binRect.left && cx <= binRect.right && cy >= binRect.top && cy <= binRect.bottom;
+
+            dragState = null;
+            trashBin.classList.remove('active');
+
+            if (dropped) {
+                collectTrash(el, cx, cy);
+            } else {
+                el.classList.remove('dragging');
+                el.classList.add('idle');
+            }
+        });
+
+        /* ======== COLLECT ======== */
+        function collectTrash(el, cx, cy) {
+            el.classList.remove('dragging', 'idle');
+            el.classList.add('caught');
+
+            // Remove from list
+            trashItems = trashItems.filter(t => t !== el);
+
+            // Remove element after animation
+            setTimeout(() => el.remove(), 420);
+
+            // Update score
+            score++;
+            hudScore.textContent = score;
+            hudCollected.textContent = score;
+
+            // Score pop
+            const pop = document.createElement('div');
+            pop.className = 'score-pop';
+            pop.textContent = '+1';
+            pop.style.left = (cx - 15) + 'px';
+            pop.style.top  = (cy - 20) + 'px';
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 900);
+        }
+
+        /* ======== TIMER ======== */
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                hudTimer.textContent = timeLeft;
+
+                if (timeLeft <= 10) hudTimer.classList.add('warning');
+                else hudTimer.classList.remove('warning');
+
+                if (timeLeft <= 0) endGame();
+            }, 1000);
+        }
+
+        /* ======== START GAME ======== */
+        function startGame() {
+            // Reset state
+            score = 0;
+            timeLeft = GAME_DURATION;
+            trashItems.forEach(el => el.remove());
+            trashItems = [];
+            dragState = null;
+
+            // Reset HUD
+            hudScore.textContent = '0';
+            hudTimer.textContent = GAME_DURATION;
+            hudCollected.textContent = '0';
+            hudTimer.classList.remove('warning');
+
+            // Show game elements
+            instructionsScreen.classList.add('hidden');
+            endScreen.classList.add('hidden');
+            hud.classList.remove('hidden');
+            gameArena.classList.remove('hidden');
+            trashBin.classList.remove('hidden');
+
+            // Start systems
+            startTimer();
+            spawnTrash();
+            driftFrame = requestAnimationFrame(driftLoop);
+        }
+
+        /* ======== END GAME ======== */
+        function endGame() {
+            clearInterval(timerInterval);
+            clearTimeout(spawnTimeout);
+            cancelAnimationFrame(driftFrame);
+
+            // Hide game elements
+            hud.classList.add('hidden');
+            gameArena.classList.add('hidden');
+            trashBin.classList.add('hidden');
+
+            // Cleanup remaining trash
+            trashItems.forEach(el => el.remove());
+            trashItems = [];
+
+            // Compute message
+            const msg = [...END_MESSAGES].reverse().find(m => score >= m.min)?.msg ||
+                        END_MESSAGES[0].msg;
+
+            // Show end screen
+            endScore.textContent = score;
+            endMessage.textContent = msg;
+
+            if (score >= 20) {
+                endTitle.textContent = '🏆 Legend!';
+                endSubtitle.textContent = 'You cleaned the entire ocean!';
+            } else if (score >= 10) {
+                endTitle.textContent = '🎉 Amazing!';
+                endSubtitle.textContent = 'The ocean is much cleaner now!';
+            } else {
+                endTitle.textContent = '⏰ Time\'s Up!';
+                endSubtitle.textContent = 'Great job helping the ocean!';
+            }
+
+            endScreen.classList.remove('hidden');
+        }
+
+        /* ======== EVENT LISTENERS ======== */
+        startBtn.addEventListener('click', startGame);
+        playAgainBtn.addEventListener('click', startGame);
+
+        /* ======== INIT ======== */
+        buildBackground();
+    })();
+    </script>
+</body>
+</html>
